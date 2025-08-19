@@ -1,0 +1,226 @@
+// React is front-end library for UI development, develope and maintained by Facebook
+// It is heavily used for web developments 
+// In the MVC architecture, react is responsible for View, - Basically front-end java script libraries provide different APIs which help to dynamically update the frontend like changing communicating with backend, updating DOM etc.
+// Other java script bases framework for front-end developments are Angural, Vue,  
+
+
+=================== NPM - Node package manager ================================
+// it is a package manager for the Node JavaScript Platform
+// Your project can have many dependencies (the external libraries who's API and functionalities you might be using in your project). To use these dependencies, you have to copy these projects and put them inside your project which will be a tedious task. 
+// Moreover, when you want to move on higher versions of dependencies or share your project with others, you can easily break your project as it is near impossible to perfactly keep track of dependency versions and other transitive dependencies present in the system. 
+
+// To overcome these issues we use package managers. These package managers know from where to download dependencies and their transitive dependencies. They can easily resolve the version trees. They allow easy sharing of the files as they allow project to just maintain the configuration files which keeps the dependencies and versions which can be used to quickly download all necessary dependency on any machine. 
+
+
+NPM consist of two parts
+- CLI tool for publishing and downloading the packages 
+- online repository to that host javascript packages 
+https://www.npmjs.com/
+
+- If node is installed then nmp should be also present on the machine. If it is not present then you can install the node 
+
+
+- check if node is present 
+    node -v 
+    npm -v 
+
+
+- Every nmp project have a package.json file, which contains detail able project, author, releases, dependencies. You can think as build file which is present SBT, Make 
+- nmp init  
+    -- It intialises an npm project
+- nmp install <package@version>
+    - it installs a package in the project and also in parallel update the package.json
+
+- package installation can be local or global. If a package is installed locally then then  will create a folder called node_modules where it will keep the installed packages. Notice here you need not to create this folder separately. npm itself if creates and maintains package folder. We do not commit this folder to git or transfer this folder. We just keep our package.json file. the packages can be downloaded any time using this package.json file 
+
+- nmp install <package_name> -g -- this will install packages globally (i.e machine level) 
+- npm init - initiate the project
+- npm i jquery 
+    -- install jquery
+- npm i bootstrap
+    -- install bootstrap
+
+
+- Once you install these packages these the profile.json will be updated and the package name will be added in the dependencies section 
+
+- We can also have the dev dependencies in the project. These dependencies are only required for the development. for example unit test related dependencies 
+
+- npm i karma --save-dev
+    -- this package will be installed as development dependency
+
+-- Your project.json file contains the script section. This section contain the list of script which are required for project - you will learn this later 
+    You can add a scipt like this 
+    "start": "node index.js"
+        -- use can run `node start` which will internally start command `node index.js`
+
+
+-- Uninstall package 
+nmp uninstall jquery 
+
+-- You can reinstall all depencies 
+- npm install -- this will all dependencies which are not present in node-moduel 
+
+
+===================== Virtual DOM ===============================
+
+- DOM stands for Document Object Model 
+- It is the structural representation of all nodes in HTML document 
+- DOM represents the UI of your application 
+- DOM manipulation is required to dynamically change the content of the web page  
+- DOM repsent the HTML node in tree format. Java script can change the elements of the HTML tree. Later the UI need to be re-rendered and re-rendering of UI is a slow process 
+- Virtial DOM - 
+- Virtual DOM is a Virtual Representation of the real DOM. 
+- React perform any new change on the Virtual DOM first.  
+- After the changes it compare the Updated Virtual DOM with the old readDOM 
+- Then it only take the new changes and apply those changes in the Real DOM 
+- Updating the whole real DOM is very costly process, that's why React update the Virtual DOM and then apply diff in the Real DOM. This process is reconciliation. 
+- To find the changes the react using diffing algorithm   
+
+
+If you check partial_update_example, you can check in the elements section of debug window of the browser that the all elements are updated in case of the normal java script update however when we are using the react only element which is changes that is updated 
+
+
+Lesson 4
+==============
+Create- react-app 
+- create-react-app is officially supported way to create the single page applications
+- if offers a morden build setup with no configuraiton 
+- you don't need to install or configure tools like webpack or Babe. They are preconfigured and hidden so you can focus on code. 
+
+These tools are required because react written using the jsx and broswer only understand the html, css and javascript. These tools help to compile the react code to supported 
+
+
+- create a react project 
+- npx create-react-app my-app 
+    - npx - node package executor, npx allow user to execute any package from the the node repo without installing that. 
+
+- In this lesson we created our first react app using the "create-react-app" tool
+- Understand the use and purpose of each file and folder 
+
+
+
+
+============ JSX ====================
+Javascript + XML
+=================
+- The .js files in react are written in the JSX syntax.
+- JSX allows blending of HTML kind of elements which the java script code. 
+- Writing the JSX files are better then writing seperate template file and java script file
+- Browser does not understand the JSX, it only understand the Java Scripts and HTML, The Jsx files are translied to Javascript and HTML by the Babble Transpiler 
+- Under the hood the transpiler convert the HTML kind of syntax in the React.createElement function calls
+- React.createElements(types - type of element - h1,p1, props - id,class, children - elements)
+- It is necessary to keep the JSX elements in the root element. For that you can use the div. The down side of using div tag is that it adds one extra element. If you do not want to have extra element you can use the react fragment - <> </>
+- In JSX we use className instead of class in the HTML tag as class is reserved keyword 
+- Every JSX tag is converted React.creatFunction call 
+- JSX Expression {} can be used to evaluate your JS variable  inside JSX like string, number, array  and so on 
+- all attribute in JSX are written in camel case 
+
+
+Component 
+- React components are independent units which can be used for define independent funcationlity
+- This allow each component to be an independent complete unit which can be use reused multiple times in different pages allow code reusibility 
+- Each component is created and exposed 
+- Components can be defined using function or classes 
+- Component can be passed data which are called props 
+
+
+Props 
+- Props are used to flow data from parents to child 
+- For flowing the data from child to parent we used call backs and events 
+- Props are passed using the arguments 
+<Link data="Test Data">
+
+
+Lesson 10 - Hooks 
+- Class based allows user to store the data inside the class (states) and also have the lifecycle events which can be used to make changes on various events - These things are necesary to write the dynamic behaviour which allows data to be changed 
+- That's why class components were called statful component and functional components were called stateless component. 
+- React introduced hooks using which we can use state and lifecycle method inside the functional component as well 
+- You cannot use hooks inside the class component 
+- There are many kind of hooks, which have different kind of functionalities. 
+
+UseState Hook
+- UseState hook allows to use the state inside a functional component 
+- Props Vs State 
+    - Props are similar to argument to a component, these are read only 
+    - State is similar to local variable present in a function, state are mutable. As state are local to component so can't be used outside the component 
+- You can useState to define a state inside the functional component, later you can 
+
+Lesson 12 
+- More usages of useState
+- UseState can hold various kind of datatypes - In this lesson we are going see how can we use them
+- [data, setData] = useState(true) - In this line we are using the useState to set true as initial value. useState return two values. First a variable and second setter method to set the values. 
+- Whenever you update the value using the setter remember that values upated in the immutable manner. Means whatever object you will pass to setter will replaces the old value. 
+- if you updating a value based on the old v alue in that case you pass a call back function because setter are executed in async manner. 
+    setData(prevValue => !prevValue) - In this line we are changing the value
+
+Lesson 13
+- It develops an application in which allows users to change the theme of element based on the value of the check box. 
+    - You learn to create an React component 
+    - You learn to set theme in a div 
+    - You learn to store state of component 
+    - You learn how the based on the event occurance- (onChange) - update the state which trigger the re-rendering of component 
+
+
+Lesson 14 
+- In react whenever the state changes component which has that state and all child components are re-rendered. 
+- Sometimes the components can have the side-effects. Side-effect means any operation which is not related to pure rendering for example - setting up HTTP connection and fetching the data, or doing some DOM manipulation or saving something on the browser. 
+- These side effect can attached with some events like onChange, onSubmit, onClick. Whenever any event occurs these side changes can be executed. 
+- However, there are other scenario where these side effects are required and we cannot attach these side effect with any other scenario for example fetching data from database and populating the entries at the page load or saving the form data at backend to provide the persistence storage when page is closed or you might want to close the web-socket connection while closing the the page. 
+- These kind of scenarios are not attached which any event instead these are connected with the life cycle events of the the page. To associate the side effect which kind of events we use useEffect hook 
+- During the the life cycle every cycle goes in phases 
+    - mounting phase- rendering the component - associated method component DidMount 
+    - updating phase - re-rendering on the state change - associated method componentDidUpdate 
+    - unmounting phase - removed from dom - associated method componentWillUnmount 
+
+    Above associated method are present the class based component. To implement these kind of method in function based component we use the useEffect hook (notice that in functional component does not have these life cycle method in-build)
+
+- We are going to develop an application in which the top component will have state variable which will be updated, because of the state change in the parent component the child component will be re-renderred. Using the useEffect we are going to learn how can we avoid the re-execution of certain peice of code 
+
+
+Scenario 1 
+    - Pass empty array - mounting phase - execute only once for very first time the component is rendered. On change of state or prop changes the code covered in side the useEffect method will not be executed  
+
+Scenario 2 - Execute while updating  
+    - Pass the list state variables or props on change of which the logic should be rexecuted - This will be executed on frist rendering and then at any change in state or prop variable 
+ 
+
+Scenario 3 - 
+    - At any state change or removal from the dom for the props present in dependency it will call the call backfunction first. 
+    - This scenario is very useful for things like closing the connection or similar things 
+    - For this you have to return a call back method which will be at time time of unmounting 
+    - each time re-renderring will trigger unmounting 
+
+
+
+
+
+
+React.StrictMode 
+- Strict mode allow user to easily catch bugs which developping the application. It does not have any effect on the production build or does not leave any things on the UI 
+- To use this wrap whole element tree in side strict mode like 
+
+<div>
+<header />
+<React.StrictMode>
+  <App />
+</React.StrictMode>
+</div>
+
+
+Lesson 15 
+Practical Example of Using useEffect hook 
+
+
+Lesson 17 - useReducer hook 
+Many times the 
+
+Lessoon 18 - useContext hook 
+Consider the heirarchy of components, and the data present in top most component is required in leaf component which is four edges away. In such case the property will be pass from the top most component to bottom most 
+component. This will lead to code duplication and unnecessary data passing. 
+Such cases are called prop drilling in which the data is passed series of components.
+
+To avoid such problems we can use useContent. useContext allows to store and access the data in global context 
+
+useContext can be used to store the authentication, authorization details, global details like theme etc 
+
+
